@@ -26,7 +26,7 @@ def install(site: Path, measurement_id: str) -> int:
   <button type="button" data-bd-analytics="deny">허용 안 함</button>
   <p data-bd-analytics-status role="status"></p>
 </details>'''
-    loader = '<script defer src="/assets/analytics.js"></script>'
+    loader = '<script defer src="/assets/analytics-consent-v2.js"></script>'
     rendered = {}
     for page in sorted(site.rglob("index.html")):
         html = page.read_text(encoding="utf-8")
@@ -40,7 +40,7 @@ def install(site: Path, measurement_id: str) -> int:
     for page, html in rendered.items():
         page.write_text(html, encoding="utf-8")
     asset_dir = site / "assets"
-    (asset_dir / "analytics.js").write_bytes((ROOT / "analytics.js").read_bytes())
+    (asset_dir / "analytics-consent-v2.js").write_bytes((ROOT / "analytics.js").read_bytes())
     (asset_dir / "analytics-view.js").write_bytes((ROOT / "analytics-view.js").read_bytes())
     (asset_dir / "analytics-view.html").write_text(
         f'<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="robots" content="noindex">'
