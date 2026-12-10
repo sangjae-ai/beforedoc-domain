@@ -21,12 +21,12 @@ def install(site: Path, measurement_id: str) -> int:
 
     settings = f'''<details class="container beforedoc-analytics-settings" data-bd-ga4="{escape(measurement_id)}" hidden>
   <summary>방문 통계 설정</summary>
-  <p>동의하면 Google Analytics에 방문한 메뉴의 통계를 보냅니다. 이 설정에서 언제든 동의를 바꿀 수 있습니다.</p>
+  <p>동의한 경우 홈과 주요 목록의 조회 통계를 Google Analytics에 보냅니다. 이 설정에서 언제든 동의를 바꿀 수 있습니다.</p>
   <button type="button" data-bd-analytics="allow">통계 허용</button>
   <button type="button" data-bd-analytics="deny">허용 안 함</button>
   <p data-bd-analytics-status role="status"></p>
 </details>'''
-    loader = '<script defer src="/assets/analytics-consent-v2.js"></script>'
+    loader = '<script defer src="/assets/analytics-consent-v3.js"></script>'
     rendered = {}
     for page in sorted(site.rglob("index.html")):
         html = page.read_text(encoding="utf-8")
@@ -40,14 +40,7 @@ def install(site: Path, measurement_id: str) -> int:
     for page, html in rendered.items():
         page.write_text(html, encoding="utf-8")
     asset_dir = site / "assets"
-    (asset_dir / "analytics-consent-v2.js").write_bytes((ROOT / "analytics.js").read_bytes())
-    (asset_dir / "analytics-view.js").write_bytes((ROOT / "analytics-view.js").read_bytes())
-    (asset_dir / "analytics-view.html").write_text(
-        f'<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="robots" content="noindex">'
-        f'<meta name="referrer" content="no-referrer"><title>BeforeDoc 방문 통계</title>'
-        f'<script src="/assets/analytics-view.js" data-ga4-id="{escape(measurement_id)}"></script></html>',
-        encoding="utf-8",
-    )
+    (asset_dir / "analytics-consent-v3.js").write_bytes((ROOT / "analytics.js").read_bytes())
     return len(rendered)
 
 
